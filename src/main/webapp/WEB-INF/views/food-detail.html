@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Detail</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #fcf8f3;
+            --panel: #ffffff;
+            --accent: #1b6b5a;
+            --accent-soft: #e4f3ef;
+            --text: #1e2930;
+            --muted: #66757f;
+            --border: #d7e3df;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background:
+                    radial-gradient(circle at top right, rgba(27, 107, 90, 0.12), transparent 28%),
+                    linear-gradient(160deg, #f7f4ed 0%, #eef5f3 100%);
+            color: var(--text);
+            padding: 24px;
+        }
+
+        .layout {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .notice,
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(18, 48, 42, 0.08);
+        }
+
+        .notice {
+            padding: 16px 20px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .panel {
+            overflow: hidden;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(280px, 360px) 1fr;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 280px;
+            background: #edf2f0;
+        }
+
+        .content {
+            padding: 28px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+        }
+
+        .price {
+            margin: 0 0 18px;
+            color: var(--accent);
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .description {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .info-item {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #f8fbfa;
+            border: 1px solid #e8f0ed;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .actions {
+            padding: 0 28px 28px;
+        }
+
+        .actions a {
+            display: inline-block;
+            text-decoration: none;
+            color: #fff;
+            background: var(--accent);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 760px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="layout">
+    <div class="notice" th:if="${message}" th:text="${message}"></div>
+
+    <section class="panel">
+        <div class="hero">
+            <img th:src="${food.imageUrl}" th:alt="${food.name}">
+
+            <div class="content">
+                <h1 th:text="${food.name}">Food name</h1>
+                <p class="price" th:text="${food.price} + ' VND'">0 VND</p>
+                <p class="description" th:text="${food.description}">Food description</p>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Food ID</span>
+                        <span th:text="${food.id}">1</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="label">Ten file goc</span>
+                        <span th:text="${food.originalFileName}">food.png</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="label">Ten file da luu</span>
+                        <span th:text="${food.storedFileName}">171000000_food.png</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="label">Duong dan vat ly</span>
+                        <span th:text="${food.physicalPath}">C:/RikkeiFood_Temp/171000000_food.png</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a th:href="@{/foods/form}">Them mon an moi</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
